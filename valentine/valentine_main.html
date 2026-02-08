@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 バレンタイン完全攻略ガイド</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+    body {
+        font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 10px;
+    }
+
+    .container {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        margin-bottom: 15px;
+    }
+
+    .header {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        padding: 25px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    .header h1 {
+        font-size: 22px;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    .header p {
+        font-size: 13px;
+        opacity: 0.95;
+        line-height: 1.5;
+    }
+
+    .content {
+        padding: 25px 20px;
+    }
+
+    .menu-grid {
+        display: grid;
+        gap: 15px;
+    }
+
+    .menu-item {
+        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        border: none;
+        border-radius: 15px;
+        padding: 20px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-align: left;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .menu-item:active {
+        transform: scale(0.98);
+    }
+
+    .menu-item .icon {
+        font-size: 36px;
+    }
+
+    .menu-item .title {
+        font-size: 17px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 5px;
+    }
+
+    .menu-item .description {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.4;
+    }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>💕 バレンタイン完全攻略</h1>
+                <p>重くならない、ちょうどいい距離感の伝え方</p>
+            </div>
+            <div class="content">
+                <div class="menu-grid">
+                    <button class="menu-item" id="quiz-btn">
+                        <div class="icon">🔮</div>
+                        <div>
+                            <div class="title">恋愛タイプ診断</div>
+                            <div class="description">7問であなたにぴったりな伝え方</div>
+                        </div>
+                    </button>
+                    <button class="menu-item" id="templates-btn">
+                        <div class="icon">📚</div>
+                        <div>
+                            <div class="title">全テンプレート集</div>
+                            <div class="description">使えるテンプレート</div>
+                        </div>
+                    </button>
+                    <button class="menu-item" id="guide-btn">
+                        <div class="icon">🎁</div>
+                        <div>
+                            <div class="title">直前準備ガイド</div>
+                            <div class="description">チェックリスト・予算・場所</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    document.getElementById('quiz-btn').addEventListener('click', function() {
+        window.location.href = 'valentine_quiz.html';
+    });
+
+    document.getElementById('templates-btn').addEventListener('click', function() {
+        window.location.href = 'valentine_templates.html';
+    });
+
+    document.getElementById('guide-btn').addEventListener('click', function() {
+        window.location.href = 'valentine_guide.html';
+    });
+</script>
+
+</body>
+</html>

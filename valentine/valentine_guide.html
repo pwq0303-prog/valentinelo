@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バレンタイン直前準備ガイド</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 420px; margin: 0 auto; }
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+        .header h1 { font-size: 24px; margin-bottom: 10px; font-weight: bold; }
+        .header p { font-size: 14px; opacity: 0.95; }
+        .content { padding: 30px 20px; }
+        .category-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 30px; }
+        .nav-button {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border: 3px solid transparent;
+            border-radius: 15px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+        }
+        .nav-button.active {
+            border-color: #f5576c;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3);
+        }
+        .nav-button:active { transform: scale(0.98); }
+        .nav-button .icon { font-size: 28px; margin-bottom: 8px; }
+        .section { display: none; }
+        .section.active { display: block; }
+        .back-home {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            width: 100%;
+        }
+        .back-home:active { transform: scale(0.98); }
+        .checklist {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .checklist-item {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>🎁 バレンタイン直前準備ガイド</h1>
+                <p>完全ガイド - これで準備万全！</p>
+            </div>
+            <div class="content">
+                <div class="category-nav">
+                    <button class="nav-button active" id="nav-checklist">
+                        <div class="icon">🔥</div>
+                        <div>緊急<br>チェックリスト</div>
+                    </button>
+                    <button class="nav-button" id="nav-chocolate">
+                        <div class="icon">🍫</div>
+                        <div>予算別<br>チョコ選び</div>
+                    </button>
+                    <button class="nav-button" id="nav-location">
+                        <div class="icon">📍</div>
+                        <div>場所＆<br>タイミング</div>
+                    </button>
+                    <button class="nav-button" id="nav-appearance">
+                        <div class="icon">💄</div>
+                        <div>当日の<br>身だしなみ</div>
+                    </button>
+                </div>
+
+            <div class="section active" id="checklist">
+                <div class="checklist">
+                    <h3 style="margin-bottom: 15px; color: #f5576c;">前日 2/13</h3>
+                    <div class="checklist-item">✓ プレゼントは手元にある？（冷蔵庫確認！）</div>
+                    <div class="checklist-item">✓ ラッピングは完璧？</div>
+                    <div class="checklist-item">✓ 渡す言葉を声に出して練習した？</div>
+                    <div class="checklist-item">✓ 明日の服装・アクセサリーを準備</div>
+                    <div class="checklist-item">✓ 早めに寝て体調万全に！</div>
+                </div>
+                <div class="checklist">
+                    <h3 style="margin-bottom: 15px; color: #f5576c;">当日朝 2/14</h3>
+                    <div class="checklist-item">✓ プレゼントをバッグに入れる</div>
+                    <div class="checklist-item">✓ メイク・ヘアスタイルをチェック</div>
+                    <div class="checklist-item">✓ 香水をつける（つけすぎ注意！）</div>
+                    <div class="checklist-item">✓ 渡す言葉を最終確認</div>
+                    <div class="checklist-item">✓ 深呼吸して、自信を持って出発！</div>
+                </div>
+            </div>
+
+            <div class="section" id="chocolate">
+                <div class="checklist">
+                    <h3 style="margin-bottom: 15px; color: #f5576c;">💰 2,000円以下</h3>
+                    <div class="checklist-item">
+                        <strong>GODIVA（ゴディバ）3〜5個入り</strong><br>
+                        <small>価格：1,500〜2,000円<br>知名度抜群、失敗しない定番</small>
+                    </div>
+                    <div class="checklist-item">
+                        <strong>Lindt（リンツ）リンドール</strong><br>
+                        <small>価格：1,000〜1,800円<br>コスパ良し、カラフルで可愛い</small>
+                    </div>
+                </div>
+                <div class="checklist">
+                    <h3 style="margin-bottom: 15px; color: #f5576c;">💰 3,000円前後</h3>
+                    <div class="checklist-item">
+                        <strong>Pierre Marcolini</strong><br>
+                        <small>価格：2,800〜3,500円<br>高級感、洗練されたデザイン</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="location">
+                <div class="checklist">
+                    <h3 style="margin-bottom: 15px; color: #f5576c;">☕ カフェ・レストラン</h3>
+                    <div class="checklist-item">
+                        食事の後のタイミングがベスト。リラックスした雰囲気で渡せます。
+                    </div>
+                </div>
+                <div class="checklist">
+                    <h3 style="margin-bottom: 15px; color: #f5576c;">🌳 公園・屋外スペース</h3>
+                    <div class="checklist-item">
+                        開放的な雰囲気でロマンチック。人目を気にせず渡せます。
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="appearance">
+                <div class="checklist">
+                    <h3 style="margin-bottom: 15px; color: #f5576c;">👗 服装選び</h3>
+                    <div class="checklist-item">
+                        きれいめカジュアルがベスト。ワンピースやブラウス×スカートなど、女性らしさを意識しつつリラックス感も。
+                    </div>
+                </div>
+                <div class="checklist">
+                    <h3 style="margin-bottom: 15px; color: #f5576c;">💄 メイク</h3>
+                    <div class="checklist-item">
+                        ベースはナチュラルだけどツヤ感を出す。アイメイクは優しいブラウン系。
+                    </div>
+                </div>
+            </div>
+
+            <button class="back-home" onclick="window.location.href='valentine_main.html'">← メニューに戻る</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showSection(sectionId, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-button').forEach(b => b.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+        btn.classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    document.getElementById('nav-checklist').addEventListener('click', function() {
+        showSection('checklist', this);
+    });
+    document.getElementById('nav-chocolate').addEventListener('click', function() {
+        showSection('chocolate', this);
+    });
+    document.getElementById('nav-location').addEventListener('click', function() {
+        showSection('location', this);
+    });
+    document.getElementById('nav-appearance').addEventListener('click', function() {
+        showSection('appearance', this);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>恋愛タイプ診断</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 420px; margin: 0 auto; }
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      position: relative;
+    }
+    .header {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      padding: 30px 20px;
+      text-align: center;
+      color: white;
+    }
+    .header h1 { font-size: 24px; margin-bottom: 10px; font-weight: bold; }
+    .header p { font-size: 14px; opacity: 0.95; }
+    .content { padding: 30px 20px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .intro-text { text-align: center; margin-bottom: 30px; line-height: 1.8; color: #555; }
+
+    .btn {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      border: none;
+      padding: 18px 40px;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      margin: 10px auto;
+      display: block;
+      width: 100%;
+      box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-back {
+      background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+      color: #666;
+      font-size: 14px;
+      padding: 12px;
+      box-shadow: none;
+    }
+
+    .question-number { color: #f5576c; font-size: 14px; font-weight: bold; margin-bottom: 10px; }
+    .question-text { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 20px; line-height: 1.6; }
+
+    .answer-option {
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      border: 3px solid transparent;
+      border-radius: 15px;
+      padding: 18px 20px;
+      margin-bottom: 15px;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #333;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .answer-option:active {
+      transform: scale(0.98);
+      border-color: #f5576c;
+    }
+
+    .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 10px; margin-bottom: 30px; }
+    .progress-fill { height: 100%; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 10px; width: 0%; transition: width 0.3s; }
+
+    .result-emoji { font-size: 60px; text-align: center; margin: 20px 0; }
+    .result-type {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .result-box { background: #f9f9f9; padding: 20px; border-radius: 15px; margin-bottom: 20px; line-height: 1.8; color: #555; }
+    .result-box h3 { color: #f5576c; margin-bottom: 15px; font-size: 18px; }
+    .result-box ul { list-style: none; padding: 0; }
+    .result-box li { padding: 8px 0 8px 25px; position: relative; }
+    .result-box li:before { content: "✓"; position: absolute; left: 0; color: #f5576c; font-weight: bold; }
+
+    .rec-box { background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); padding: 20px; border-radius: 15px; margin-bottom: 20px; }
+    .rec-box h3 { color: #2d6a4f; margin-bottom: 10px; font-size: 16px; }
+    .rec-box p { color: #2d6a4f; line-height: 1.6; }
+    .template-quote { background: white; padding: 15px; border-radius: 10px; margin-top: 10px; border-left: 4px solid #2d6a4f; font-style: italic; color: #555; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="card">
+
+      <div class="screen active" id="start">
+        <div class="header">
+          <h1>💕 恋愛タイプ診断</h1>
+          <p>あなたにぴったりなバレンタインの伝え方</p>
+        </div>
+        <div class="content">
+          <div class="intro-text">
+            <p>7つの質問で、あなたの恋愛タイプと<br>最適なアプローチ方法を診断します✨</p>
+            <p style="margin-top: 15px;">所要時間：約2分</p>
+          </div>
+          <button class="btn" id="startBtn" type="button">診断スタート 🎀</button>
+          <button class="btn btn-back" type="button" onclick="window.location.href='valentine_main.html'">← メニューに戻る</button>
+        </div>
+      </div>
+
+      <div class="screen" id="quiz">
+        <div class="header"><h1>💕 恋愛タイプ診断</h1></div>
+        <div class="content">
+          <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+          <div class="question-number" id="qnum"></div>
+          <div class="question-text" id="qtext"></div>
+          <div id="answers"></div>
+          <button class="btn btn-back" id="backToStart" type="button">← 最初に戻る</button>
+        </div>
+      </div>
+
+      <div class="screen" id="result">
+        <div class="header"><h1>💕 診断結果</h1></div>
+        <div class="content">
+          <div class="result-emoji" id="emoji"></div>
+          <div class="result-type" id="type"></div>
+          <div class="result-box" id="desc"></div>
+          <div class="rec-box" id="rec"></div>
+          <button class="btn" type="button" onclick="window.location.href='valentine_templates.html'">📚 全テンプレートを見る</button>
+          <button class="btn" id="restartBtn" type="button">🔄 もう一度診断する</button>
+          <button class="btn btn-back" type="button" onclick="window.location.href='valentine_main.html'">← メニューに戻る</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const qs = [
+      {q: "普段の恋愛スタイルは？", a: [
+        {t: "じっくり考えて慎重に行動する", type: "A"},
+        {t: "直感を信じて素直に行動する", type: "B"},
+        {t: "さりげなく、でも確実にアプローチ", type: "C"},
+        {t: "友達として仲良くなってから", type: "D"}
+      ]},
+      {q: "彼との関係性は？", a: [
+        {t: "付き合って間もない（3ヶ月未満）", type: "C"},
+        {t: "3ヶ月〜1年くらい", type: "B"},
+        {t: "1年以上の長い関係", type: "A"},
+        {t: "まだ友達関係", type: "D"}
+      ]},
+      {q: "愛情表現について、あなたは？", a: [
+        {t: "言葉でしっかり伝えたい", type: "B"},
+        {t: "行動で示すことが多い", type: "A"},
+        {t: "恥ずかしくて直接は言えない", type: "C"},
+        {t: "さりげなく伝えるのが好き", type: "D"}
+      ]},
+      {q: "プレゼントを渡す時、どんな気分？", a: [
+        {t: "ドキドキして緊張MAX", type: "C"},
+        {t: "喜んでもらえるかワクワク", type: "B"},
+        {t: "自然に渡せる自信がある", type: "D"},
+        {t: "相手の反応が気になる", type: "A"}
+      ]},
+      {q: "もし彼の反応が薄かったら？", a: [
+        {t: "すごく落ち込んでしまう", type: "A"},
+        {t: "理由を考えて次に活かす", type: "D"},
+        {t: "気まずくなって逃げたい", type: "C"},
+        {t: "大丈夫！ポジティブに受け止める", type: "B"}
+      ]},
+      {q: "理想のバレンタインの過ごし方は？", a: [
+        {t: "二人でゆっくりディナー", type: "A"},
+        {t: "サプライズで驚かせたい", type: "B"},
+        {t: "さりげなく渡してさっと帰る", type: "C"},
+        {t: "普段通りの自然な雰囲気で", type: "D"}
+      ]},
+      {q: "「重い」と思われることについて", a: [
+        {t: "すごく気になる、避けたい", type: "C"},
+        {t: "少し気になるけど伝えたい", type: "D"},
+        {t: "あまり気にしない、素直が一番", type: "B"},
+        {t: "バランスを考えて行動する", type: "A"}
+      ]}
+    ];
+
+    const res = {
+      A: {
+        emoji: "🌸",
+        type: "バランス重視タイプ",
+        desc: '<h3>あなたの特徴</h3><ul><li>相手の気持ちを考えて行動できる</li><li>冷静に状況を判断できる</li><li>長期的な関係を大切にする</li><li>感情と理性のバランスが取れている</li></ul>',
+        rec:  '<h3>🎁 おすすめの渡し方</h3><p><strong>ストレート派</strong>がおすすめ！</p><div class="template-quote">「バレンタインだから、あなたに渡したくて。喜んでもらえると嬉しい」</div>'
+      },
+      B: {
+        emoji: "💝",
+        type: "ストレート・ポジティブタイプ",
+        desc: '<h3>あなたの特徴</h3><ul><li>素直に気持ちを表現できる</li><li>ポジティブで前向き</li><li>感情表現が豊か</li><li>相手を喜ばせるのが得意</li></ul>',
+        rec:  '<h3>🎁 おすすめの渡し方</h3><p><strong>ストレート派</strong>がおすすめ！</p><div class="template-quote">「バレンタインだから、あなたに渡したくて。喜んでもらえると嬉しい」</div>'
+      },
+      C: {
+        emoji: "🌷",
+        type: "照れ屋・慎重タイプ",
+        desc: '<h3>あなたの特徴</h3><ul><li>恥ずかしがり屋で可愛らしい</li><li>相手の反応を気にする優しさ</li><li>慎重に行動する</li><li>さりげない気配りができる</li></ul>',
+        rec:  '<h3>🎁 おすすめの渡し方</h3><p><strong>照れ屋さん派</strong>が完璧！</p><div class="template-quote">「これ、よかったらどうぞ...！美味しいって評判だったから」</div>'
+      },
+      D: {
+        emoji: "💫",
+        type: "自然体・クールタイプ",
+        desc: '<h3>あなたの特徴</h3><ul><li>自然体で無理をしない</li><li>クールで落ち着いている</li><li>さりげない気遣いができる</li><li>相手のペースを尊重する</li></ul>',
+        rec:  '<h3>🎁 おすすめの渡し方</h3><p><strong>さりげなく渡す派</strong>がベスト！</p><div class="template-quote">「いつもありがとう。気持ちだけだけど、受け取ってくれたら嬉しいな」</div>'
+      }
+    };
+
+    let cur = 0;
+    let scores = {A: 0, B: 0, C: 0, D: 0};
+
+    function show(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function reset() {
+      cur = 0;
+      scores = {A: 0, B: 0, C: 0, D: 0};
+      document.getElementById('prog').style.width = '0%';
+      document.getElementById('answers').innerHTML = '';
+    }
+
+    function showQ() {
+      const q = qs[cur];
+      document.getElementById('prog').style.width = ((cur + 1) / qs.length * 100) + '%';
+      document.getElementById('qnum').textContent = `質問 ${cur + 1} / ${qs.length}`;
+      document.getElementById('qtext').textContent = q.q;
+
+      const cont = document.getElementById('answers');
+      cont.innerHTML = '';
+
+      q.a.forEach(ans => {
+        const div = document.createElement('div');
+        div.className = 'answer-option';
+        div.textContent = ans.t;
+
+        // click / tap 両対応
+        div.addEventListener('click', () => select(ans.type), { passive: true });
+        div.addEventListener('touchstart', () => {}, { passive: true });
+
+        cont.appendChild(div);
+      });
+    }
+
+    function select(type) {
+      scores[type]++;
+
+      cur++;
+      if (cur < qs.length) {
+        showQ();
+      } else {
+        showRes();
+      }
+    }
+
+    function showRes() {
+      let maxT = 'A';
+      let maxS = -1;
+
+      for (const k of Object.keys(scores)) {
+        if (scores[k] > maxS) {
+          maxS = scores[k];
+          maxT = k;
+        }
+      }
+
+      const r = res[maxT];
+      document.getElementById('emoji').textContent = r.emoji;
+      document.getElementById('type').textContent = r.type;
+      document.getElementById('desc').innerHTML = r.desc;
+      document.getElementById('rec').innerHTML = r.rec;
+
+      show('result');
+    }
+
+    // 初期化（DOMができてから）
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('startBtn').addEventListener('click', () => {
+        reset();
+        show('quiz');
+        showQ();
+      });
+
+      document.getElementById('restartBtn').addEventListener('click', () => {
+        reset();
+        show('quiz');
+        showQ();
+      });
+
+      document.getElementById('backToStart').addEventListener('click', () => {
+        reset();
+        show('start');
+      });
+    });
+  </script>
+</body>
+</html>
